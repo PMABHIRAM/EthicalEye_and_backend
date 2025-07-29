@@ -1,106 +1,77 @@
----
-license: apache-2.0
-requirements:
-- sentencepiece: >-
-    (if not installed install using `pip install sentencepiece`, and restart
-    runtime)
-library_name: transformers
-pipeline_tag: text-classification
-language:
-- en
-- fr
-- hi
-- gu
-- bn
-- ml
-- mr
-- pa
-- it
-- es
-- kn
-- as
-- af
-- ru
-- ro
-- sq
-- ar
-- am
-- az
-- bs
-- bh
-- bg
-- bo
-- ca
-- ce
-- zh
-- cr
-- hr
-- cs
-- da
-- de
-- nl
-- el
-- et
-- eo
-- fi
-- fj
-- fa
-- gl
-- ga
-- ha
-- ht
-- he
-- hu
-- hy
-- id
-- is
-- ja
-- jv
-- ka
-- kk
-- km
-- ko
-- ks
-- ku
-- ky
-- la
-- lb
-- lt
-- lv
-- mk
-- mn
-- ms
-- mi
-- mt
-- ne
-- 'no'
-- or
-- om
-- ps
-- pl
-- pt
-- qu
-- sa
-- sm
-- gd
-- sr
-- sn
-- sd
-- si
-- sk
-- sl
-- so
-- su
-- sw
-- sv
-- tg
-- ta
----
+# EthicalEye Content Safety Analyzer
 
-## Details
+## Overview
 
--  Model Name: Ethical Eye
--   Description: Ethical Eye is an open-source AI model developed by AutopilotAI. It is designed to flag and analyze user-generated content for harmful or unethical behavior, providing a last layer of decision-making to assist AI systems in promoting ethical and moral actions. The model leverages advanced techniques such as text classification, toxicity analysis, and cross-lingual NLP to detect abuse, obscene language, and harmful or unethical comments in multiple languages.
+This project integrates the EthicalEye AI model with Whisper speech-to-text to provide comprehensive content safety analysis for video content. The system automatically extracts transcripts from videos and analyzes them for harmful or unethical content.
+
+## Features
+
+- **Video Content Analysis**: Upload videos and get safety analysis
+- **Whisper Integration**: Automatic transcript extraction from videos
+- **EthicalEye AI**: Advanced content safety classification
+- **REST API**: Simple API endpoints for integration
+- **Web Interface**: User-friendly web interface
+- **Multilingual Support**: Supports 100+ languages
+
+## Quick Start
+
+### Prerequisites
+- Python 3.8+
+- 8GB RAM minimum (16GB recommended)
+- 5GB free disk space
+
+### Installation
+```bash
+# Clone the repository
+git clone <repository-url>
+cd EthicalEye
+
+# Create virtual environment
+python3 -m venv ethical_eye_env
+source ethical_eye_env/bin/activate
+
+# Install dependencies
+pip install -r integrated_requirements.txt
+pip install -r Whisper_Model/requirements.txt
+
+# Start the server
+python3 integrated_app.py
+```
+
+### Usage
+1. Open http://localhost:5000 in your browser
+2. Upload a video file
+3. Add title and description
+4. Get safety analysis results
+
+## API Endpoints
+
+- `GET /health` - Health check
+- `POST /api/analyze` - Video analysis (takes video file + metadata)
+
+## Model Information
+
+### EthicalEye Model
+- **Model Name**: Ethical Eye
+- **Description**: Open-source AI model for content safety analysis
+- **License**: Apache 2.0
+- **Languages**: 100+ languages supported
+- **Architecture**: XLM-RoBERTa
+
+### Whisper Model
+- **Model**: OpenAI Whisper (base)
+- **Purpose**: Speech-to-text transcription
+- **Languages**: Multilingual support
+
+## Documentation
+
+- [API Documentation](API_DOCUMENTATION.md)
+- [Postman Testing Guide](POSTMAN_TESTING_GUIDE.md)
+- [Deployment Guide](DEPLOYMENT_GUIDE.md)
+
+## License
+
+Apache 2.0 License
 
 ## How to use
 
@@ -142,3 +113,6 @@ model = AutoModelForSequenceClassification.from_pretrained("autopilot-ai/Ethical
 - Dependencies: The model relies on PyTorch, Transformers, and XLM-Roberta libraries. Refer to the model documentation for specific version requirements.
 - Integration: Ethical Eye can be integrated into existing AI systems and platforms using the provided APIs and guidelines. Additional customization may be necessary to adapt the model to specific requirements.
 - Ethical and Legal Considerations: While Ethical Eye aims to promote ethical behavior, it is important to acknowledge that it may have limitations and biases inherent in its training data. Developers should exercise caution and consider the legal and ethical implications of relying solely on the model's outputs without human oversight.
+=======
+# user-generated-content
+>>>>>>> origin/Text_Analysis
