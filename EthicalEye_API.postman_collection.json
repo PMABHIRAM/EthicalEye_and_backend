@@ -1,0 +1,101 @@
+{
+	"info": {
+		"_postman_id": "ethical-eye-api-collection",
+		"name": "EthicalEye Content Safety API",
+		"description": "API collection for testing EthicalEye video content safety analysis",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"health"
+					]
+				},
+				"description": "Check if the service is running and models are loaded"
+			},
+			"response": []
+		},
+		{
+			"name": "Video Analysis",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "video",
+							"type": "file",
+							"src": [],
+							"description": "Video file to analyze (MP4, AVI, MOV, etc.)"
+						},
+						{
+							"key": "title",
+							"value": "Test Video Title",
+							"type": "text",
+							"description": "Title of the video"
+						},
+						{
+							"key": "description",
+							"value": "This is a test video for content safety analysis",
+							"type": "text",
+							"description": "Description of the video"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/analyze",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"analyze"
+					]
+				},
+				"description": "Analyze video content for safety using Whisper + EthicalEye"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		}
+	]
+} 

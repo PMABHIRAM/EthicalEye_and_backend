@@ -1,0 +1,9 @@
+openai-whisper==20231117
+moviepy==1.0.3
+torch
+torchaudio
+transformers
+numpy
+requests
+argparse
+json5 
