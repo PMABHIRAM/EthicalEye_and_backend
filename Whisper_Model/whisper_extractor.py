@@ -17,7 +17,7 @@ import json
 import os
 import sys
 from pathlib import Path
-from moviepy.editor import VideoFileClip
+from moviepy import VideoFileClip
 import tempfile
 import time
 from datetime import datetime
@@ -68,7 +68,7 @@ class WhisperTranscriptExtractor:
             # Extract audio using moviepy
             video = VideoFileClip(video_path)
             audio = video.audio
-            audio.write_audiofile(output_audio_path, verbose=False, logger=None)
+            audio.write_audiofile(output_audio_path)
             
             # Close clips to free memory
             audio.close()

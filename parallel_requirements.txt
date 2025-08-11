@@ -1,0 +1,28 @@
+# Core dependencies
+fastapi==0.104.1
+uvicorn==0.24.0
+python-multipart==0.0.6
+
+# LangChain for parallel execution
+langchain==0.1.0
+langchain-openai==0.0.5
+langchain-community==0.0.10
+
+# AI/ML models
+torch==2.1.1
+transformers==4.36.0
+openai-whisper==20231117
+
+# Database
+psycopg2-binary==2.9.9
+
+# HTTP client for external APIs
+httpx==0.25.2
+
+# Image and video processing
+opencv-python==4.8.1.78
+Pillow==10.1.0
+
+# Utilities
+python-dotenv==1.0.0
+pydantic==2.5.0 

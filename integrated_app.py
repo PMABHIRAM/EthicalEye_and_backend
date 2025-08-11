@@ -962,6 +962,84 @@ def api_analyze():
             'error': f'Processing failed: {str(e)}'
         }), 500
 
+@app.route('/api/analyze-form', methods=['POST'])
+def api_analyze_form():
+    """API endpoint for video analysis using form data - accepts video, title, description"""
+    try:
+        # Check if models are loaded
+        if not ethical_eye_tokenizer or not ethical_eye_model:
+            return jsonify({'error': 'EthicalEye model not loaded'}), 500
+        
+        if not whisper_extractor:
+            return jsonify({'error': 'Whisper model not loaded'}), 500
+        
+        # Get form data
+        if 'video' not in request.files:
+            return jsonify({'error': 'No video file provided'}), 400
+        
+        video_file = request.files['video']
+        title = request.form.get('title', '').strip()
+        description = request.form.get('description', '').strip()
+        
+        if not video_file or video_file.filename == '':
+            return jsonify({'error': 'No video file selected'}), 400
+        
+        if not title or not description:
+            return jsonify({'error': 'Title and description are required'}), 400
+        
+        if not allowed_file(video_file.filename):
+            return jsonify({'error': 'Invalid file type. Please upload a video file.'}), 400
+        
+        # Save uploaded file
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        filename = f"{timestamp}_{video_file.filename}"
+        filepath = os.path.join(UPLOAD_FOLDER, filename)
+        video_file.save(filepath)
+        
+        try:
+            # Extract transcript with Whisper
+            transcript_result = whisper_extractor.process_video(
+                video_path=filepath,
+                title=title,
+                description=description
+            )
+            
+            if transcript_result is None:
+                return jsonify({'error': 'Whisper transcript extraction failed'}), 500
+            
+            # Get the transcript text
+            transcript_text = transcript_result['transcript']['text']
+            
+            if len(transcript_text) > 2000:
+                transcript_text = transcript_text[:2000]  # Truncate if too long
+            
+            # Analyze with EthicalEye
+            safety_analysis = analyze_text_with_ethical_eye(transcript_text)
+            
+            # Return only safe/not safe result
+            result = {
+                'status': 'success',
+                'result': 'safe' if safety_analysis['is_safe'] else 'not safe',
+                'confidence': round(safety_analysis['confidence'], 3),
+                'text_length': len(transcript_text),
+                'language': transcript_result['transcript'].get('language', 'unknown')
+            }
+            
+            return jsonify(result)
+            
+        finally:
+            # Clean up uploaded file
+            try:
+                os.remove(filepath)
+            except:
+                pass
+    
+    except Exception as e:
+        return jsonify({
+            'status': 'error',
+            'error': f'Processing failed: {str(e)}'
+        }), 500
+
 @app.route('/api/analyze-video', methods=['POST'])
 def api_analyze_video():
     """API endpoint for video analysis - returns only safe/not safe"""
@@ -1053,14 +1131,14 @@ if __name__ == '__main__':
     print("=" * 60)
     print("✅ All models loaded successfully!")
     print("🌐 Starting Flask server...")
-    print("📱 Open http://localhost:5000 in your browser")
+    print("📱 Open http://localhost:5013 in your browser")
     print("🛑 Press Ctrl+C to stop the server")
     print("=" * 60)
     
     # Run the Flask app
     app.run(
         host='0.0.0.0',
-        port=5000,
+        port=5013,
         debug=True,
         threaded=True
     ) 
