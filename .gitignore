@@ -21,3 +21,15 @@ Whisper_Model/output/
 # VSCode/IDE
 .vscode/
 .idea/
+
+# Model files
+*.safetensors
+*.pt
+*.bin
+*.h5
+*.ckpt
+Whisper_Model/*.safetensors
+Whisper_Model/*.pt
+Whisper_Model/*.bin
+Whisper_Model/*.h5
+Whisper_Model/*.ckpt

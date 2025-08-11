@@ -1,0 +1,9 @@
+# Model Files Information
+
+The following model files are present in this project but are ignored from version control (not uploaded to GitHub):
+
+1. model.safetensors
+   - Location: Project root
+   - Description: This file contains the weights for a machine learning model used by the EthicalEye application. It is stored in the 'safetensors' format for efficient and secure serialization of tensor data. This file is required for model inference but is not included in the repository due to its large size and licensing considerations.
+
+If you need to use the application, please obtain the required model files from the project maintainer or follow the setup instructions in the README.
